@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduManage | Enterprise Student Portal</title>
+  
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div>
+          <div class="brand-title">EduManage</div>
+          <div class="brand-subtitle">Enterprise Portal</div>
+        </div>
+      </div>
+
+      <nav class="navigation">
+        <div class="nav-label">Main Menu</div>
+        <a class="nav-link active" href="#" data-tab="dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="#" data-tab="students">
+          <i class="fa-solid fa-user-graduate"></i>
+          <span>Students</span>
+        </a>
+        <a class="nav-link" href="#" data-tab="courses">
+          <i class="fa-solid fa-book"></i>
+          <span>Courses</span>
+        </a>
+        <a class="nav-link" href="#" data-tab="attendance">
+          <i class="fa-solid fa-calendar-check"></i>
+          <span>Attendance</span>
+        </a>
+        <a class="nav-link" href="#" data-tab="reports">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Analytics</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+
+        <div class="admin-card">
+          <div class="admin-avatar">
+            <img src="https://i.pravatar.cc/150?img=47" alt="Admin" />
+          </div>
+          <div>
+            <div class="admin-name">Sarah Jenkins</div>
+            <div class="admin-role">Academic Director</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="page-kicker">Academic Overview</div>
+          <h1>Student Management Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="exportBtn">
+            <i class="fa-solid fa-file-csv"></i> Export CSV
+          </button>
+          <button class="btn btn-primary btn-add-student" id="openAddModal">
+            <i class="fa-solid fa-plus"></i> Add New Student
+          </button>
+        </div>
+      </header>
+
+      <!-- Stats Grid -->
+      <section class="stats-grid">
+        <article class="stat-card highlight">
+          <div class="stat-header">
+            <span class="stat-title">Total Enrolled</span>
+            <span class="icon-badge"><i class="fa-solid fa-users"></i></span>
+          </div>
+          <div class="stat-number" id="totalStudents">0</div>
+          <div class="stat-foot">
+            <span class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> +12%</span>
+            <span class="trend-text">vs last term</span>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Active Students</span>
+            <span class="icon-badge info"><i class="fa-solid fa-user-check"></i></span>
+          </div>
+          <div class="stat-number" id="activeStudents">0</div>
+          <div class="stat-foot">
+            <span class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> +5%</span>
+            <span class="trend-text">Active engagement</span>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Total Departments</span>
+            <span class="icon-badge warning"><i class="fa-solid fa-building-columns"></i></span>
+          </div>
+          <div class="stat-number" id="facultyCount">5</div>
+          <div class="stat-foot">
+            <span class="trend stable"><i class="fa-solid fa-minus"></i> Stable</span>
+            <span class="trend-text">Academic Faculties</span>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Avg. Attendance</span>
+            <span class="icon-badge danger"><i class="fa-solid fa-chart-user"></i></span>
+          </div>
+          <div class="stat-number" id="attendanceAverage">0%</div>
+          <div class="stat-foot">
+            <span class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> +2.4%</span>
+            <span class="trend-text">Above benchmark</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Charts & Content Grid -->
+      <div class="dashboard-grid">
+        <section class="content-panel main-panel">
+          <div class="panel-header">
+            <div>
+              <div class="section-title">Student Directory</div>
+              <div class="section-subtitle">Manage records, filter profiles and track attendance</div>
+            </div>
+            <div class="panel-actions">
+              <div class="filter-group">
+                <select id="courseFilter" class="filter-select">
+                  <option value="">All Courses</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Business Administration">Business Admin</option>
+                  <option value="Information Technology">IT</option>
+                  <option value="Healthcare Management">Healthcare</option>
+                  <option value="Engineering">Engineering</option>
+                </select>
+
+                <select id="statusFilter" class="filter-select">
+                  <option value="">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                  <option value="On Leave">On Leave</option>
+                </select>
+
+                <div class="search-wrap">
+                  <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                  <input type="search" id="searchInput" placeholder="Search name or ID..." />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="name">Student Profile <i class="fa-solid fa-sort"></i></th>
+                  <th class="sortable" data-sort="studentId">ID Code <i class="fa-solid fa-sort"></i></th>
+                  <th class="sortable" data-sort="course">Course <i class="fa-solid fa-sort"></i></th>
+                  <th>Year</th>
+                  <th>Status</th>
+                  <th class="sortable" data-sort="attendance">Attendance <i class="fa-solid fa-sort"></i></th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentTable"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <span id="recordCountText">Showing 0 of 0 students</span>
+            <button class="btn btn-light btn-sm" id="resetFilters">Reset Filters</button>
+          </div>
+
+          <div class="empty-state hidden" id="emptyState">
+            <div class="empty-icon"><i class="fa-solid fa-folder-open"></i></div>
+            <div class="empty-title">No Matching Records</div>
+            <div class="empty-text">Try adjusting your filters or click "Add New Student".</div>
+          </div>
+        </section>
+
+        <div class="side-panels">
+          <section class="content-panel chart-panel">
+            <div class="panel-header">
+              <div class="section-title" style="font-size:17px;">Course Distribution</div>
+            </div>
+            <div class="chart-container">
+              <canvas id="courseChart"></canvas>
+            </div>
+          </section>
+
+          <section class="content-panel activity-panel">
+            <div class="panel-header">
+              <div class="section-title" style="font-size:17px;">Recent Activity</div>
+            </div>
+            <div class="activity-list" id="activityFeed"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add/Edit Student Modal -->
+  <dialog id="studentModal" class="student-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">Student Portal</div>
+          <h2 id="modalTitle">Add New Student</h2>
+        </div>
+        <button class="icon-button" id="closeModal" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="studentForm">
+        <input type="hidden" id="studentId" />
+
+        <div class="form-grid">
+          <label class="form-group">
+            <span>Full Name</span>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="name" placeholder="e.g. Aarav Sharma" required />
+            </div>
+          </label>
+
+          <label class="form-group">
+            <span>Student ID Number</span>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-id-badge"></i>
+              <input type="text" id="studentIdInput" placeholder="e.g. EMS-1001" required />
+            </div>
+          </label>
+
+          <label class="form-group">
+            <span>Enrolled Course</span>
+            <div class="input-icon-wrap select-wrap">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <select id="course" required>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Business Administration">Business Administration</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Healthcare Management">Healthcare Management</option>
+                <option value="Engineering">Engineering</option>
+              </select>
+            </div>
+          </label>
+
+          <label class="form-group">
+            <span>Academic Year</span>
+            <div class="input-icon-wrap select-wrap">
+              <i class="fa-solid fa-calendar-days"></i>
+              <select id="year" required>
+                <option value="Year 1">Year 1</option>
+                <option value="Year 2">Year 2</option>
+                <option value="Year 3">Year 3</option>
+                <option value="Year 4">Year 4</option>
+              </select>
+            </div>
+          </label>
+
+          <label class="form-group">
+            <span>Phone Number</span>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-phone"></i>
+              <input type="tel" id="phone" placeholder="+91 98765 43210" required />
+            </div>
+          </label>
+
+          <label class="form-group">
+            <span>Enrollment Status</span>
+            <div class="input-icon-wrap select-wrap">
+              <i class="fa-solid fa-signal"></i>
+              <select id="status" required>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+                <option value="On Leave">On Leave</option>
+              </select>
+            </div>
+          </label>
+
+          <label class="form-group full-width">
+            <span>Attendance Score (%)</span>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-percent"></i>
+              <input type="number" id="attendance" min="0" max="100" placeholder="e.g. 92" required />
+            </div>
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-light" id="cancelModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveStudent">
+            <i class="fa-solid fa-floppy-disk"></i> Save Student Profile
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- View Profile Modal -->
+  <dialog id="viewProfileModal" class="student-modal">
+    <div class="modal-card view-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">Student Overview</div>
+          <h2>Student Profile Card</h2>
+        </div>
+        <button class="icon-button" id="closeViewModal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="profile-card-body" id="profileCardContent"></div>
+    </div>
+  </dialog>
+
+  <!-- GSAP & Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Main Script -->
+  <script src="script.js"></script>
+</body>
+</html>
